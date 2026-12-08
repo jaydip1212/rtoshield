@@ -36,6 +36,17 @@ recommend; humans approve every verify/hold/ship decision.
 - BullMQ + Redis optional worker; inline scoring fallback for local dev
 - OpenAI-compatible LLM/embedding provider abstractions, mocked by default
 
+## Quality checks
+
+GitHub Actions runs the TypeScript check and unit test suite for every push to `main` and every pull request targeting `main`. The workflow uses a read-only repository token and cancels superseded runs on the same ref.
+
+Run the same checks locally before submitting a change:
+
+```bash
+npm run typecheck
+npm test
+```
+
 ## Quick start (one command)
 
 You need Node.js 18+ and Docker.
